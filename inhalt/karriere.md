@@ -1,7 +1,7 @@
 ---
 layout: basis.njk
 titel: Karriere
-linkedin: https://www.linkedin.com/in/DEIN-PROFIL
+linkedin: https://www.linkedin.com/in/herznerfelix
 ---
 <article class="eintrag">
 
