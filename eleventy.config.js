@@ -2,7 +2,6 @@
 export default function (config) {
   config.addPassthroughCopy("inhalt/style.css");
   config.addPassthroughCopy("inhalt/bilder");
-  config.addPassthroughCopy("inhalt/admin");
   config.addPassthroughCopy("inhalt/einbettung");
 
   // Alle Einträge, neueste zuerst.
@@ -22,7 +21,7 @@ export default function (config) {
 
   // Ein YouTube- oder Instagram-Link allein in einer Zeile wird zum eingebetteten Video/Beitrag.
   config.addTransform("einbettung", (html) =>
-    html.replace(/<p>(https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)\/[^\s<]+)<\/p>/g,
+    html.replace(/<p>(?:<a href="[^"]*">)?(https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)\/[^\s<]+?)(?:<\/a>)?<\/p>/g,
       '<div class="einbettung" data-link="$1"></div>'));
 
   return { markdownTemplateEngine: "njk", dir: { input: "inhalt", output: "_site" } };

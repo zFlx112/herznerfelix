@@ -2,10 +2,11 @@
 
 ## Inhalte pflegen
 
-**Später (sobald die Seite online ist):** unter `deine-adresse/admin/` anmelden und Einträge
-in einer Oberfläche anlegen, mit Formularfeldern und Bild-Upload. Kein Code nötig.
+**Ohne Code:** Auf https://app.pagescms.org mit GitHub anmelden und das Repository
+`herznerfelix` wählen. Dort legst du Einträge mit Formularfeldern und Bild-Upload an.
+Nach dem Speichern ist die Änderung nach etwa einer Minute online.
 
-**Bis dahin direkt in Dateien:** Jeder Eintrag ist eine Datei in `inhalt/eintraege/`, z. B.
+**Direkt in Dateien:** Jeder Eintrag ist eine Datei in `inhalt/eintraege/`, z. B.
 `2026-norwegen-urlaub.md`:
 
 ```

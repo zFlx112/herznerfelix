@@ -1,0 +1,54 @@
+# Pflege-Oberfläche: https://app.pagescms.org (mit GitHub anmelden, Repository wählen)
+media:
+  input: inhalt/bilder
+  output: /bilder
+
+content:
+  - name: eintraege
+    label: Einträge
+    type: collection
+    path: inhalt/eintraege
+    filename: "{year}-{primary}.md"
+    view:
+      fields: [titel, datum, kategorien]
+      primary: titel
+      default:
+        sort: datum
+        order: desc
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - { name: datum, label: Datum, type: date, required: true }
+      - { name: ort, label: Ort, type: string }
+      - { name: kurz, label: "Kurzbeschreibung (für die Übersicht)", type: string }
+      - { name: kategorien, label: Kategorien, type: string, list: true }
+      - { name: titelbild, label: Titelbild, type: image }
+      - name: body
+        label: Text
+        type: rich-text
+        description: "Video oder Instagram-Beitrag einbetten: den Link allein in eine eigene Zeile setzen."
+
+  - name: karriere
+    label: Karriere
+    type: file
+    path: inhalt/karriere.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: basis.njk }
+      - { name: titel, label: Titel, type: string }
+      - { name: linkedin, label: LinkedIn-Link, type: string }
+      - { name: body, label: "Lebenslauf (Tabelle im Markdown-Format)", type: code, options: { format: markdown } }
+
+  - name: seite
+    label: Name und Menü
+    type: file
+    path: inhalt/_data/seite.json
+    format: json
+    fields:
+      - { name: titel, label: Name der Website, type: string }
+      - { name: untertitel, label: Untertitel, type: string }
+      - name: navigation
+        label: "Weitere Menüpunkte (Jahre und Kategorien erscheinen automatisch)"
+        type: object
+        list: true
+        fields:
+          - { name: text, label: Text, type: string }
+          - { name: link, label: Link, type: string }
