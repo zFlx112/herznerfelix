@@ -7,7 +7,7 @@ linkedin: https://www.linkedin.com/in/herznerfelix
 
 # Karriere
 
-<p><a class="knopf" href="{{ linkedin }}">Mein Profil auf LinkedIn</a></p>
+<p><a class="knopf" href="{{ linkedin }}">LinkedIn</a></p>
 
 ## Lebenslauf
 
