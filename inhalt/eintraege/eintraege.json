@@ -1,0 +1,4 @@
+{
+  "layout": "eintrag.njk",
+  "permalink": "/{{ page.fileSlug }}/"
+}

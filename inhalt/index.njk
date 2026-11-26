@@ -1,0 +1,14 @@
+---
+layout: basis.njk
+---
+<section class="intro">
+  <h1>{{ seite.untertitel }}</h1>
+</section>
+{% for jahr in collections.jahre %}
+  <section class="jahr" id="{{ jahr.name }}">
+    <h2>{{ jahr.name }}</h2>
+    <div class="karten">
+      {% for e in jahr.eintraege %}{% include "karte.njk" %}{% endfor %}
+    </div>
+  </section>
+{% endfor %}

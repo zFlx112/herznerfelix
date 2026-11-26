@@ -1,0 +1,14 @@
+---
+layout: basis.njk
+pagination:
+  data: collections.jahre
+  size: 1
+  alias: jahr
+permalink: "/{{ jahr.name }}/"
+eleventyComputed:
+  titel: "{{ jahr.name }}"
+---
+<h1>{{ jahr.name }}</h1>
+<div class="karten">
+  {% for e in jahr.eintraege %}{% include "karte.njk" %}{% endfor %}
+</div>

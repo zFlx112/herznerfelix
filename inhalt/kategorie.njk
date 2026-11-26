@@ -1,0 +1,14 @@
+---
+layout: basis.njk
+pagination:
+  data: collections.kategorien
+  size: 1
+  alias: kategorie
+permalink: "/kategorie/{{ kategorie.name | slugify }}/"
+eleventyComputed:
+  titel: "{{ kategorie.name }}"
+---
+<h1>{{ kategorie.name }}</h1>
+<div class="karten">
+  {% for e in kategorie.eintraege %}{% include "karte.njk" %}{% endfor %}
+</div>

@@ -1,0 +1,14 @@
+---
+layout: basis.njk
+---
+<article class="eintrag">
+  <p class="meta"><time>{{ datum | datum }}</time>{% if ort %} · {{ ort }}{% endif %}</p>
+  <h1>{{ titel }}</h1>
+  <p class="schilder">
+    {% for k in kategorien %}<a class="schild" href="/kategorie/{{ k | slugify }}/">{{ k }}</a>{% endfor %}
+  </p>
+  {% if titelbild %}<img class="titelbild" src="{{ titelbild }}" alt="">{% endif %}
+
+  {{ content | safe }}
+
+</article>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if titel %}{{ titel }} · {% endif %}{{ seite.titel }}</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/einbettung/einbettung.css">
+</head>
+<body>
+  <header class="kopf">
+    <a class="logo" href="/">{{ seite.titel }}</a>
+    <nav>
+      <details class="menue">
+        <summary>Jahre</summary>
+        <div>
+          <a href="/">Alle Jahre</a>
+          {% for j in collections.jahre %}<a href="/{{ j.name }}/">{{ j.name }}</a>{% endfor %}
+        </div>
+      </details>
+      <details class="menue">
+        <summary>Kategorien</summary>
+        <div>
+          {% for k in collections.kategorien %}<a href="/kategorie/{{ k.name | slugify }}/">{{ k.name }}</a>{% endfor %}
+        </div>
+      </details>
+      {% for punkt in seite.navigation %}
+        <a href="{{ punkt.link }}"{% if page.url == punkt.link %} aria-current="page"{% endif %}>{{ punkt.text }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>{{ content | safe }}</main>
+  <footer class="fuss">{{ seite.titel }} · {{ seite.untertitel }}</footer>
+  <script src="/einbettung/einbettung.js"></script>
+  <script>document.addEventListener("click", (e) => document.querySelectorAll(".menue[open]").forEach((m) => m.contains(e.target) || m.removeAttribute("open")));</script>
+</body>
+</html>

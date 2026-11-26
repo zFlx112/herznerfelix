@@ -1,0 +1,10 @@
+---
+layout: basis.njk
+titel: Kategorien
+---
+<h1>Kategorien</h1>
+<ul class="kategorienliste">
+  {% for k in collections.kategorien %}
+    <li><a href="/kategorie/{{ k.name | slugify }}/">{{ k.name }}</a> <span>{{ k.eintraege.length }}</span></li>
+  {% endfor %}
+</ul>
