@@ -1,0 +1,95 @@
+# Felix' Website
+
+Persönliche Website, auf der ich mein Leben Jahr für Jahr dokumentiere.
+
+- **Live:** https://herznerfelix.netlify.app
+- **Code:** dieses Repository (`zFlx112/herznerfelix`)
+- **Hosting:** Netlify, kostenlos. Jede Änderung im Repository geht nach etwa einer Minute automatisch online.
+
+## Inhalte pflegen (ohne Code)
+
+1. https://app.pagescms.org öffnen und mit GitHub anmelden.
+2. Das Repository `herznerfelix` wählen.
+3. Links gibt es zwei Bereiche:
+   - **Einträge:** alle Erlebnisse der Zeitleiste. „Add an entry“ legt einen neuen an.
+   - **Name und Menü:** Name der Website, Untertitel und zusätzliche Menüpunkte (z. B. LinkedIn).
+4. Speichern, etwa eine Minute warten, fertig.
+
+## Aufbau der Website
+
+- **Zeitleiste** (Startseite): alle Einträge, nach Jahren gruppiert. Das Jahr kommt automatisch aus dem Datum.
+- **Menü „Jahre“:** jedes Jahr hat eine eigene Seite, z. B. `/2026/`.
+- **Menü „Kategorien“:** jede Kategorie hat eine eigene Seite, z. B. `/kategorie/highlights/`.
+- **LinkedIn:** Link im Menü zu https://www.linkedin.com/in/herznerfelix/
+
+Beide Menüs füllen sich von selbst. Ein Eintrag für 2027 oder mit einer neuen Kategorie erscheint automatisch.
+
+## So ist ein Eintrag aufgebaut
+
+| Feld | Bedeutung | Pflicht |
+|---|---|---|
+| Titel | z. B. „Norwegen-Urlaub“ | ja |
+| Datum | bestimmt das Jahr in der Zeitleiste | ja |
+| Ort | wird neben dem Datum angezeigt | nein |
+| Kurzbeschreibung | ein Satz für die Kachel in der Übersicht | nein |
+| Kategorien | beliebig viele, frei wählbar (z. B. Reisen, Highlights) | nein |
+| Titelbild | erscheint auf der Kachel und oben im Eintrag | nein |
+| Text | der eigentliche Bericht | nein |
+
+Als Datei liegt jeder Eintrag in `inhalt/eintraege/`, z. B. `2026-norwegen-urlaub.md`:
+
+```
+---
+titel: Norwegen-Urlaub
+datum: 2026-07-12
+ort: Lofoten, Norwegen
+kurz: Zwei Wochen mit Zelt, Fjorden und Mitternachtssonne.
+kategorien: [Reisen, Highlights]
+titelbild: /bilder/norwegen.jpg
+---
+Hier steht der Text.
+
+https://www.youtube.com/watch?v=...
+```
+
+Bilder liegen in `inhalt/bilder/`. Die aktuellen Einträge sind noch Beispiele und können gelöscht werden.
+
+## YouTube und Instagram
+
+- Link allein in eine eigene Zeile im Text setzen, mehr braucht es nicht. Erkannt werden YouTube (watch?v=, youtu.be, Shorts, Live, Startzeit mit ?t=90) und Instagram (Beiträge, Reels).
+- Beim ersten Besuch erscheint einmal ein Datenschutzhinweis. Akzeptieren: Videos und Beiträge laden ab dann sofort, Videos spielen erst auf Klick. Ablehnen: Platzhalter mit „Inhalt laden“.
+- Vor der Zustimmung wird nichts von YouTube oder Instagram geladen. YouTube läuft über youtube-nocookie.com.
+- Über „Datenschutz-Einstellungen“ im Fußbereich können Besucher ihre Wahl ändern.
+- Instagram funktioniert nur mit öffentlichen Beiträgen.
+- Offen: In eine Datenschutzerklärung der Seite gehört ein Absatz zu YouTube und Instagram. Das ersetzt keine Rechtsberatung.
+- Technik: `inhalt/einbettung/einbettung.js` und `einbettung.css`, ohne Zusatzbibliotheken.
+
+## Eigene Domain (noch offen)
+
+Geplant ist eine eigene Adresse, z. B. eine .de-Domain (ca. 5 bis 15 € im Jahr bei INWX, IONOS oder Cloudflare). Die Seite bleibt bei Netlify:
+
+1. Domain beim Anbieter kaufen.
+2. In Netlify im Projekt unter „Domain management“ die Domain hinzufügen.
+3. Die DNS-Einträge, die Netlify anzeigt, beim Domain-Anbieter eintragen. https richtet Netlify automatisch ein.
+
+## Offene Punkte
+
+- Beispieleinträge durch echte ersetzen.
+- Datenschutzerklärung und Impressum ergänzen.
+- Eigene Domain.
+
+## Für Technik-Interessierte
+
+Gebaut mit [Eleventy](https://www.11ty.dev/), einem einfachen Website-Baukasten.
+
+| Datei / Ordner | Inhalt |
+|---|---|
+| `inhalt/eintraege/` | alle Einträge als Markdown |
+| `inhalt/_data/seite.json` | Name, Untertitel, Menüpunkte |
+| `inhalt/_includes/` | Seitenvorlagen (Grundgerüst, Eintrag, Kachel) |
+| `inhalt/style.css` | Gestaltung, mit hellem und dunklem Modus |
+| `eleventy.config.js` | Zeitleiste, Kategorien, automatische Einbettung von Links |
+| `.pages.yml` | Felder der Pflege-Oberfläche Pages CMS |
+| `netlify.toml` | Build-Einstellungen für Netlify |
+
+Lokal starten: `npm install`, dann `npm start` (Vorschau unter http://localhost:8080). `npm run build` erzeugt die fertige Seite in `_site/`.
