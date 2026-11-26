@@ -5,12 +5,15 @@
     <div class="einbettung" data-link="https://www.youtube.com/watch?v=..."></div>
     <div class="einbettung" data-link="https://www.instagram.com/p/..."></div>
 
-  Vor dem Klick wird nichts von YouTube oder Instagram geladen.
+  Instagram: Vor dem Klick wird nichts geladen (Zwei-Klick-Lösung).
+  YouTube: Video erscheint sofort, spielt aber erst auf Klick ab (siehe sofortLaden).
 */
 (function () {
   var DIENSTE = {
     youtube: {
       name: "YouTube",
+      // true = Video erscheint sofort (ohne Zwei-Klick), spielt aber erst auf Klick ab
+      sofortLaden: true,
       datenschutz: "https://policies.google.com/privacy",
       // Erkennt watch?v=, youtu.be/, /shorts/, /embed/ und /live/
       erkennen: function (url) {
@@ -84,7 +87,7 @@
       if (!quelle) continue;
       var hoch = DIENSTE[schluessel].hochformat(link);
       box._laden = function () { laden(box, schluessel, quelle, hoch); };
-      if (gemerkt(schluessel)) box._laden();
+      if (DIENSTE[schluessel].sofortLaden || gemerkt(schluessel)) box._laden();
       else hinweis(box, schluessel, quelle, link, hoch);
       return;
     }
