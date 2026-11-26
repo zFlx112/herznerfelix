@@ -30,7 +30,7 @@
     </nav>
   </header>
   <main>{{ content | safe }}</main>
-  <footer class="fuss">{{ seite.titel }} · {{ seite.untertitel }}</footer>
+  <footer class="fuss">{{ seite.titel }} · {{ seite.untertitel }} · <a href="#" data-einbettung-einstellungen>Datenschutz-Einstellungen</a></footer>
   <script src="/einbettung/einbettung.js"></script>
   <script>document.addEventListener("click", (e) => document.querySelectorAll(".menue[open]").forEach((m) => m.contains(e.target) || m.removeAttribute("open")));</script>
 </body>

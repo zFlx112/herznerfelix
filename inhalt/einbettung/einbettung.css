@@ -43,11 +43,48 @@
 }
 .einbettung.youtube .einbettung-hinweis button { background: #c4302b; }
 .einbettung.instagram .einbettung-hinweis button { background: #b1306f; }
-.einbettung-hinweis label { font-size: .85rem; cursor: pointer; }
 .einbettung-direkt { font-size: .85rem; }
 .einbettung-hinweis a { color: inherit; }
 
 @media (prefers-color-scheme: dark) {
   .einbettung { background: #2a2925; }
   .einbettung-hinweis { color: #e8e5dc; }
+}
+
+/* Datenschutzhinweis beim ersten Besuch */
+.einbettung-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: #fff;
+  color: #22211e;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, .18);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+.einbettung-banner p { margin: 0 0 .8rem; }
+.einbettung-banner a { color: inherit; }
+.einbettung-banner-knoepfe { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
+.einbettung-banner button {
+  font: inherit;
+  font-weight: 600;
+  padding: .55rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #2d2b27;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.einbettung-banner button[data-wahl="ja"] { background: #2d2b27; color: #fff; }
+
+@media (prefers-color-scheme: dark) {
+  .einbettung-banner { background: #2a2925; color: #ece9e1; }
+  .einbettung-banner button { border-color: #ece9e1; }
+  .einbettung-banner button[data-wahl="ja"] { background: #ece9e1; color: #22211e; }
 }
