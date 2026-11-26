@@ -32,10 +32,36 @@ content:
     type: file
     path: inhalt/karriere.md
     fields:
-      - { name: layout, type: string, hidden: true, default: basis.njk }
+      - { name: layout, type: string, hidden: true, default: karriere.njk }
       - { name: titel, label: Titel, type: string }
       - { name: linkedin, label: LinkedIn-Link, type: string }
-      - { name: body, label: "Lebenslauf (Tabelle im Markdown-Format)", type: code, options: { format: markdown } }
+      - name: berufserfahrung
+        label: Berufserfahrung
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: "Position bzw. Abschluss", type: string, required: true }
+          - { name: organisation, label: "Firma bzw. Hochschule", type: string, required: true }
+          - { name: art, label: "Art (z. B. Vollzeit, Praktikum)", type: string }
+          - { name: von, label: "Von (JJJJ-MM, z. B. 2024-03)", type: string, required: true }
+          - { name: bis, label: "Bis (JJJJ-MM, leer lassen = heute)", type: string }
+          - { name: ort, label: Ort, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: beschreibung, label: Beschreibung, type: text }
+      - name: ausbildung
+        label: Ausbildung
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: "Position bzw. Abschluss", type: string, required: true }
+          - { name: organisation, label: "Firma bzw. Hochschule", type: string, required: true }
+          - { name: art, label: "Art (z. B. Vollzeit, Praktikum)", type: string }
+          - { name: von, label: "Von (JJJJ-MM, z. B. 2024-03)", type: string, required: true }
+          - { name: bis, label: "Bis (JJJJ-MM, leer lassen = heute)", type: string }
+          - { name: ort, label: Ort, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: beschreibung, label: Beschreibung, type: text }
+      - { name: body, label: "Einleitungstext (optional)", type: rich-text }
 
   - name: seite
     label: Name und Menü

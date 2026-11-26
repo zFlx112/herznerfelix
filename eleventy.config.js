@@ -1,4 +1,7 @@
 // Einstellungen der Website. Hier musst du normalerweise nichts ändern.
+import markdownIt from "markdown-it";
+const markdown = markdownIt();
+
 export default function (config) {
   config.addPassthroughCopy("inhalt/style.css");
   config.addPassthroughCopy("inhalt/bilder");
@@ -17,6 +20,17 @@ export default function (config) {
 
   config.addFilter("datum", (d) =>
     new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }));
+  // Lebenslauf: "2024-03" -> "März 2024", Dauer wie bei LinkedIn ("2 J. 3 Mon.").
+  config.addFilter("monat", (m) =>
+    new Date(`${m}-01`).toLocaleDateString("de-DE", { month: "short", year: "numeric" }));
+  config.addFilter("dauer", (von, bis) => {
+    const [vj, vm] = String(von).split("-").map(Number);
+    const ende = bis ? String(bis).split("-").map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1];
+    const monate = (ende[0] - vj) * 12 + (ende[1] - vm) + 1;
+    const j = Math.floor(monate / 12), mo = monate % 12;
+    return [j && `${j} J.`, mo && `${mo} Mon.`].filter(Boolean).join(" ");
+  });
+  config.addFilter("markdown", (text) => markdown.render(String(text)));
   config.addFilter("kategorie", (kategorien, name) => kategorien.find((k) => k.name === name)?.eintraege ?? []);
 
   // Ein YouTube- oder Instagram-Link allein in einer Zeile wird zum eingebetteten Video/Beitrag.

@@ -66,3 +66,15 @@ td, th { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--
 .kategorienliste span { color: var(--leise); font-size: .85rem; }
 
 .fuss { text-align: center; color: var(--leise); font-size: .85rem; padding: 2rem 16px; }
+
+/* Lebenslauf im LinkedIn-Stil */
+.lebenslauf { margin-top: 2rem; }
+.station { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--linie); }
+.station:last-child { border-bottom: 0; }
+.logo-bild { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 8px; object-fit: contain;
+  display: grid; place-items: center; background: var(--linie); color: var(--leise); font-weight: 700; font-size: 1.2rem; }
+.station h3 { margin: 0; font-size: 1.05rem; }
+.station p { margin: 0; }
+.leise { color: var(--leise); font-size: .9rem; }
+.beschreibung { margin-top: .5rem; }
+.beschreibung p { margin: 0 0 .5rem; }
