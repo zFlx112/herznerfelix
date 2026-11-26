@@ -29,7 +29,6 @@ https://www.youtube.com/watch?v=...
 - **YouTube / Instagram:** Link allein in eine eigene Zeile setzen. Er wird datenschutzfreundlich
   eingebettet (erst nach Klick geladen).
 - **Bilder** kommen in `inhalt/bilder/`.
-- **Karriere:** Lebenslauf und LinkedIn-Link stehen in `inhalt/karriere.md`.
 - **Menü:** Die Aufklappmenüs „Jahre“ und „Kategorien“ füllen sich automatisch. Weitere Menüpunkte und den Namen der Seite änderst du in `inhalt/_data/seite.json`.
 
 ## Für Technik-Interessierte
