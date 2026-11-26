@@ -1,30 +1,45 @@
 ---
 layout: basis.njk
 ---
+{% macro station(s, mitDauer) %}
+  <div class="station">
+    {% if s.logo %}<img class="logo-bild" src="{{ s.logo }}" alt="">{% else %}<span class="logo-bild">{{ s.organisation | first }}</span>{% endif %}
+    <div>
+      <h3>{{ s.titel }}</h3>
+      <p>{{ s.organisation }}{% if s.art %} · {{ s.art }}{% endif %}</p>
+      {% if s.datum %}<p class="leise">{{ s.datum | monat }}</p>{% endif %}
+      {% if s.von %}<p class="leise">{{ s.von | monat }} – {{ s.bis | monat if s.bis else "heute" }}{% if mitDauer and "-" in s.von %} · {{ s.von | dauer(s.bis) }}{% endif %}</p>{% endif %}
+      {% if s.ort %}<p class="leise">{{ s.ort }}</p>{% endif %}
+      {% if s.beschreibung %}<div class="beschreibung">{{ s.beschreibung | markdown | safe }}</div>{% endif %}
+    </div>
+  </div>
+{% endmacro %}
+
 <article class="eintrag">
   <h1>{{ titel }}</h1>
   {{ content | safe }}
   {% if linkedin %}<p><a class="knopf" href="{{ linkedin }}">LinkedIn</a></p>{% endif %}
 
-  {% for abschnitt in [["Berufserfahrung", berufserfahrung], ["Ausbildung", ausbildung]] %}
+  {% for abschnitt in [
+    ["Berufserfahrung", berufserfahrung, true],
+    ["Ausbildung", ausbildung, false],
+    ["Ehrenamt", ehrenamt, true],
+    ["Auszeichnungen", auszeichnungen, false]
+  ] %}
     {% if abschnitt[1] | length %}
       <section class="lebenslauf">
         <h2>{{ abschnitt[0] }}</h2>
-        {% for s in abschnitt[1] %}
-          <div class="station">
-            {% if s.logo %}<img class="logo-bild" src="{{ s.logo }}" alt="">{% else %}<span class="logo-bild">{{ s.organisation | first }}</span>{% endif %}
-            <div>
-              <h3>{{ s.titel }}</h3>
-              <p>{{ s.organisation }}{% if s.art %} · {{ s.art }}{% endif %}</p>
-              <p class="leise">{{ s.von | monat }} – {{ s.bis | monat if s.bis else "heute" }} · {{ s.von | dauer(s.bis) }}</p>
-              {% if s.ort %}<p class="leise">{{ s.ort }}</p>{% endif %}
-              {% if s.beschreibung %}<div class="beschreibung">{{ s.beschreibung | markdown | safe }}</div>{% endif %}
-            </div>
-          </div>
-        {% endfor %}
+        {% for s in abschnitt[1] | neuesteZuerst %}{{ station(s, abschnitt[2]) }}{% endfor %}
       </section>
     {% endif %}
   {% endfor %}
+
+  {% if sprachen | length %}
+    <section class="lebenslauf">
+      <h2>Sprachen</h2>
+      {% for s in sprachen %}<div class="station sprache"><div><h3>{{ s.sprache }}</h3><p class="leise">{{ s.niveau }}</p></div></div>{% endfor %}
+    </section>
+  {% endif %}
 </article>
 
 {% set stationen = collections.kategorien | kategorie("Karriere") %}

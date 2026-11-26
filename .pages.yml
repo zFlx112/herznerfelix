@@ -61,7 +61,36 @@ content:
           - { name: ort, label: Ort, type: string }
           - { name: logo, label: Logo, type: image }
           - { name: beschreibung, label: Beschreibung, type: text }
-      - { name: body, label: "Einleitungstext (optional)", type: rich-text }
+      - name: ehrenamt
+        label: Ehrenamt
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: "Position bzw. Abschluss", type: string, required: true }
+          - { name: organisation, label: "Firma bzw. Hochschule", type: string, required: true }
+          - { name: art, label: "Art (z. B. Vollzeit, Praktikum)", type: string }
+          - { name: von, label: "Von (JJJJ-MM, z. B. 2024-03)", type: string, required: true }
+          - { name: bis, label: "Bis (JJJJ-MM, leer lassen = heute)", type: string }
+          - { name: ort, label: Ort, type: string }
+          - { name: logo, label: Logo, type: image }
+          - { name: beschreibung, label: Beschreibung, type: text }
+      - name: auszeichnungen
+        label: Auszeichnungen
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string, required: true }
+          - { name: organisation, label: "Verliehen von", type: string }
+          - { name: datum, label: "Datum (JJJJ-MM)", type: string }
+          - { name: beschreibung, label: Beschreibung, type: text }
+      - name: sprachen
+        label: Sprachen
+        type: object
+        list: true
+        fields:
+          - { name: sprache, label: Sprache, type: string }
+          - { name: niveau, label: Niveau, type: string }
+      - { name: body, label: "Einleitungstext (z. B. Überschrift aus LinkedIn)", type: rich-text }
 
   - name: seite
     label: Name und Menü

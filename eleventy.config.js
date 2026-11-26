@@ -20,16 +20,24 @@ export default function (config) {
 
   config.addFilter("datum", (d) =>
     new Date(d).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }));
-  // Lebenslauf: "2024-03" -> "März 2024", Dauer wie bei LinkedIn ("2 J. 3 Mon.").
-  config.addFilter("monat", (m) =>
-    new Date(`${m}-01`).toLocaleDateString("de-DE", { month: "short", year: "numeric" }));
+  // Lebenslauf: "2024-03" -> "März 2024" (nur "2021" -> "2021"), Dauer wie bei LinkedIn ("2 J. 3 Mon.").
+  config.addFilter("monat", (m) => {
+    const [jahr, mon] = String(m).split("-").map(Number);
+    if (!mon) return String(jahr);
+    return new Date(jahr, mon - 1).toLocaleDateString("de-DE", { month: "short", year: "numeric" });
+  });
   config.addFilter("dauer", (von, bis) => {
-    const [vj, vm] = String(von).split("-").map(Number);
-    const ende = bis ? String(bis).split("-").map(Number) : [new Date().getFullYear(), new Date().getMonth() + 1];
-    const monate = (ende[0] - vj) * 12 + (ende[1] - vm) + 1;
+    const heute = new Date();
+    const [vj, vm = 1] = String(von).split("-").map(Number);
+    const [bj, bm = 12] = bis ? String(bis).split("-").map(Number) : [heute.getFullYear(), heute.getMonth() + 1];
+    const monate = (bj - vj) * 12 + (bm - vm) + 1;
     const j = Math.floor(monate / 12), mo = monate % 12;
     return [j && `${j} J.`, mo && `${mo} Mon.`].filter(Boolean).join(" ");
   });
+  // Neueste Station zuerst, laufende ganz oben.
+  config.addFilter("neuesteZuerst", (liste) =>
+    [...liste].sort((a, b) => String(b.bis ?? "9999").localeCompare(String(a.bis ?? "9999"))
+      || String(b.von ?? b.datum).localeCompare(String(a.von ?? a.datum))));
   config.addFilter("markdown", (text) => markdown.render(String(text)));
   config.addFilter("kategorie", (kategorien, name) => kategorien.find((k) => k.name === name)?.eintraege ?? []);
 
