@@ -76,5 +76,3 @@ td, th { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--
 .station h3 { margin: 0; font-size: 1.05rem; }
 .station p { margin: 0; }
 .leise { color: var(--leise); font-size: .9rem; }
-.beschreibung { margin-top: .5rem; }
-.beschreibung p { margin: 0 0 .5rem; }

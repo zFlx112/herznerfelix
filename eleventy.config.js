@@ -1,7 +1,4 @@
 // Einstellungen der Website. Hier musst du normalerweise nichts ändern.
-import markdownIt from "markdown-it";
-const markdown = markdownIt();
-
 export default function (config) {
   config.addPassthroughCopy("inhalt/style.css");
   config.addPassthroughCopy("inhalt/bilder");
@@ -38,7 +35,6 @@ export default function (config) {
   config.addFilter("neuesteZuerst", (liste) =>
     [...liste].sort((a, b) => String(b.bis ?? "9999").localeCompare(String(a.bis ?? "9999"))
       || String(b.von ?? b.datum).localeCompare(String(a.von ?? a.datum))));
-  config.addFilter("markdown", (text) => markdown.render(String(text)));
   config.addFilter("kategorie", (kategorien, name) => kategorien.find((k) => k.name === name)?.eintraege ?? []);
 
   // Ein YouTube- oder Instagram-Link allein in einer Zeile wird zum eingebetteten Video/Beitrag.

@@ -6,11 +6,9 @@ layout: basis.njk
     {% if s.logo %}<img class="logo-bild" src="{{ s.logo }}" alt="">{% else %}<span class="logo-bild">{{ s.organisation | first }}</span>{% endif %}
     <div>
       <h3>{{ s.titel }}</h3>
-      <p>{{ s.organisation }}{% if s.art %} · {{ s.art }}{% endif %}</p>
+      <p>{{ s.organisation }}</p>
       {% if s.datum %}<p class="leise">{{ s.datum | monat }}</p>{% endif %}
       {% if s.von %}<p class="leise">{{ s.von | monat }} – {{ s.bis | monat if s.bis else "heute" }}{% if mitDauer and "-" in s.von %} · {{ s.von | dauer(s.bis) }}{% endif %}</p>{% endif %}
-      {% if s.ort %}<p class="leise">{{ s.ort }}</p>{% endif %}
-      {% if s.beschreibung %}<div class="beschreibung">{{ s.beschreibung | markdown | safe }}</div>{% endif %}
     </div>
   </div>
 {% endmacro %}
