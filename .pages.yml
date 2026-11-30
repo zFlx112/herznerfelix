@@ -34,6 +34,8 @@ content:
     fields:
       - { name: titel, label: Name der Website, type: string }
       - { name: untertitel, label: Untertitel, type: string }
+      - { name: beschreibung, label: "Beschreibung für Google", type: text }
+      - { name: adresse, label: "Adresse der Website", type: string, hidden: true }
       - name: navigation
         label: "Weitere Menüpunkte (Jahre und Kategorien erscheinen automatisch)"
         type: object

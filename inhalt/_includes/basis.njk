@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if titel %}{{ titel }} · {% endif %}{{ seite.titel }}</title>
+  <meta name="description" content="{{ kurz or seite.beschreibung }}">
+  <link rel="canonical" href="{{ seite.adresse }}{{ page.url }}">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/einbettung/einbettung.css">
 </head>

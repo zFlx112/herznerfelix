@@ -1,0 +1,18 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ seite.adresse }}/</loc></url>
+  <url><loc>{{ seite.adresse }}/kategorien/</loc></url>
+{%- for e in collections.eintraege %}
+  <url><loc>{{ seite.adresse }}{{ e.url }}</loc></url>
+{%- endfor %}
+{%- for j in collections.jahre %}
+  <url><loc>{{ seite.adresse }}/{{ j.name }}/</loc></url>
+{%- endfor %}
+{%- for k in collections.kategorien %}
+  <url><loc>{{ seite.adresse }}/kategorie/{{ k.name | slugify }}/</loc></url>
+{%- endfor %}
+</urlset>
