@@ -1,8 +1,9 @@
 ---
-titel: Erster Marathon
-datum: 2025-10-05
-ort: Berlin
-kurz: 42 Kilometer, 4 Stunden, ein großes Grinsen.
-kategorien: [Sport, Highlights]
+titel: Erster Halbmarathon
+datum: 2026-09-20
+kurz: 21 Kilometer(bolzen)
+kategorien:
+  - Sport
+  - Highlights
+  - Laufen
 ---
-Beispieltext zum Marathon.
