@@ -12,7 +12,7 @@ Persönliche Website, auf der ich mein Leben Jahr für Jahr dokumentiere.
 2. Das Repository `herznerfelix` wählen.
 3. Links gibt es zwei Bereiche:
    - **Einträge:** alle Erlebnisse der Zeitleiste. „Add an entry“ legt einen neuen an.
-   - **Name und Menü:** Name der Website, Untertitel und zusätzliche Menüpunkte (z. B. LinkedIn).
+   - **Name und Menü:** Name der Website, Untertitel, Links zu LinkedIn, YouTube und Instagram (als Symbole oben rechts) und zusätzliche Menüpunkte.
 4. Speichern, etwa eine Minute warten, fertig.
 
 ## Aufbau der Website
@@ -20,7 +20,7 @@ Persönliche Website, auf der ich mein Leben Jahr für Jahr dokumentiere.
 - **Zeitleiste** (Startseite): alle Einträge, nach Jahren gruppiert. Das Jahr kommt automatisch aus dem Datum.
 - **Menü „Jahre“:** jedes Jahr hat eine eigene Seite, z. B. `/2026/`.
 - **Menü „Kategorien“:** jede Kategorie hat eine eigene Seite, z. B. `/kategorie/highlights/`.
-- **LinkedIn:** Link im Menü zu https://www.linkedin.com/in/herznerfelix/
+- **Symbole oben rechts:** LinkedIn, YouTube, Instagram. Ein Symbol erscheint nur, wenn der Link in „Name und Menü“ eingetragen ist.
 
 Beide Menüs füllen sich von selbst. Ein Eintrag für 2027 oder mit einer neuen Kategorie erscheint automatisch.
 

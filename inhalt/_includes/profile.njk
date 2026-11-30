@@ -1,0 +1,21 @@
+<span class="profile">
+  {% if seite.profile.linkedin %}
+  <a href="{{ seite.profile.linkedin }}" aria-label="LinkedIn" title="LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/>
+      <g style="fill: var(--hintergrund)"><circle cx="7.5" cy="7.3" r="1.6"/><rect x="6" y="10" width="3" height="8"/>
+      <path d="M11 10h2.9v1.2c.5-.9 1.6-1.4 2.8-1.4 2.3 0 3.3 1.4 3.3 3.9V18h-3v-3.8c0-1.1-.3-1.9-1.4-1.9S14 13.2 14 14.2V18h-3z"/></g></svg>
+  </a>
+  {% endif %}
+  {% if seite.profile.youtube %}
+  <a href="{{ seite.profile.youtube }}" aria-label="YouTube" title="YouTube">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="currentColor"/>
+      <path d="M10 9v6l5.2-3z" style="fill: var(--hintergrund)"/></svg>
+  </a>
+  {% endif %}
+  {% if seite.profile.instagram %}
+  <a href="{{ seite.profile.instagram }}" aria-label="Instagram" title="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  {% endif %}
+</span>

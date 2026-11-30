@@ -36,6 +36,13 @@ content:
       - { name: untertitel, label: Untertitel, type: string }
       - { name: beschreibung, label: "Beschreibung für Google", type: text }
       - { name: adresse, label: "Adresse der Website", type: string, hidden: true }
+      - name: profile
+        label: "Profile (leer lassen = Symbol wird nicht angezeigt)"
+        type: object
+        fields:
+          - { name: linkedin, label: LinkedIn-Link, type: string }
+          - { name: youtube, label: YouTube-Link, type: string }
+          - { name: instagram, label: Instagram-Link, type: string }
       - name: navigation
         label: "Weitere Menüpunkte (Jahre und Kategorien erscheinen automatisch)"
         type: object

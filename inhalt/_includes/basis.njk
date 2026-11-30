@@ -29,6 +29,7 @@
       {% for punkt in seite.navigation %}
         <a href="{{ punkt.link }}"{% if page.url == punkt.link %} aria-current="page"{% endif %}>{{ punkt.text }}</a>
       {% endfor %}
+      {% include "profile.njk" %}
     </nav>
   </header>
   <main>{{ content | safe }}</main>

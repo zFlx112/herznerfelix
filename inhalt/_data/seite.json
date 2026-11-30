@@ -3,10 +3,10 @@
   "untertitel": "Mein Leben, Jahr für Jahr.",
   "adresse": "https://herznerfelix.de",
   "beschreibung": "Felix Herzner – mein Leben, Jahr für Jahr: Reisen, Highlights und mehr.",
-  "navigation": [
-    {
-      "text": "LinkedIn",
-      "link": "https://www.linkedin.com/in/herznerfelix/"
-    }
-  ]
+  "navigation": [],
+  "profile": {
+    "linkedin": "https://www.linkedin.com/in/herznerfelix/",
+    "youtube": "",
+    "instagram": ""
+  }
 }

@@ -19,6 +19,12 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 16px 4rem; }
 .kopf nav a { color: var(--leise); text-decoration: none; }
 .kopf nav a[aria-current] { color: var(--text); font-weight: 600; }
 
+/* Profil-Symbole (LinkedIn, YouTube, Instagram) */
+.profile { display: flex; gap: .75rem; align-items: center; }
+.profile a { display: flex; color: var(--leise); }
+.profile a:hover { color: var(--text); }
+.profile svg { width: 22px; height: 22px; }
+
 /* Aufklappmenüs */
 .menue { position: relative; }
 .menue summary { cursor: pointer; color: var(--leise); list-style: none; }
