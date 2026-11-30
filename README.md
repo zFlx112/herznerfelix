@@ -75,6 +75,12 @@ DNS-Einträge bei Hetzner:
 Die übrigen Einträge (MX, SRV, TXT) gehören zum Hetzner-Mail und bleiben unverändert.
 Das HTTPS-Zertifikat stellt Netlify automatisch aus und verlängert es selbst.
 
+## Bei Google gefunden werden
+
+- `sitemap.xml` und `robots.txt` werden automatisch erzeugt.
+- Die Beschreibung für die Google-Trefferliste steht in Pages CMS unter „Name und Menü“.
+- Schneller indexiert über die [Google Search Console](https://search.google.com/search-console): Domain `herznerfelix.de` per TXT-Eintrag bei Hetzner bestätigen, dann `sitemap.xml` einreichen.
+
 ## Offene Punkte
 
 - Beispieleinträge durch echte ersetzen.
