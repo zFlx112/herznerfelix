@@ -2,7 +2,7 @@
 
 Persönliche Website, auf der ich mein Leben Jahr für Jahr dokumentiere.
 
-- **Live:** https://herznerfelix.netlify.app
+- **Live:** https://herznerfelix.de (auch erreichbar unter https://herznerfelix.netlify.app)
 - **Code:** dieses Repository (`zFlx112/herznerfelix`)
 - **Hosting:** Netlify, kostenlos. Jede Änderung im Repository geht nach etwa einer Minute automatisch online.
 
@@ -64,19 +64,21 @@ Bilder liegen in `inhalt/bilder/`. Die aktuellen Einträge sind noch Beispiele u
 - Offen: In eine Datenschutzerklärung der Seite gehört ein Absatz zu YouTube und Instagram. Das ersetzt keine Rechtsberatung.
 - Technik: `inhalt/einbettung/einbettung.js` und `einbettung.css`, ohne Zusatzbibliotheken.
 
-## Eigene Domain (noch offen)
+## Eigene Domain
 
-Geplant ist eine eigene Adresse, z. B. eine .de-Domain (ca. 5 bis 15 € im Jahr bei INWX, IONOS oder Cloudflare). Die Seite bleibt bei Netlify:
+Die Seite läuft unter **https://herznerfelix.de** (gekauft bei Hetzner, Seite liegt weiter bei Netlify).
+DNS-Einträge bei Hetzner:
 
-1. Domain beim Anbieter kaufen.
-2. In Netlify im Projekt unter „Domain management“ die Domain hinzufügen.
-3. Die DNS-Einträge, die Netlify anzeigt, beim Domain-Anbieter eintragen. https richtet Netlify automatisch ein.
+- A `@` → `75.2.60.5`
+- CNAME `www` → `herznerfelix.netlify.app.` (Punkt am Ende ist wichtig)
+
+Die übrigen Einträge (MX, SRV, TXT) gehören zum Hetzner-Mail und bleiben unverändert.
+Das HTTPS-Zertifikat stellt Netlify automatisch aus und verlängert es selbst.
 
 ## Offene Punkte
 
 - Beispieleinträge durch echte ersetzen.
 - Datenschutzerklärung und Impressum ergänzen.
-- Eigene Domain.
 
 ## Für Technik-Interessierte
 
