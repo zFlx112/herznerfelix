@@ -2,9 +2,9 @@
 
 Persönliche Website, auf der ich mein Leben Jahr für Jahr dokumentiere.
 
-- **Live:** https://herznerfelix.de (auch erreichbar unter https://herznerfelix.netlify.app)
+- **Live:** https://herznerfelix.de
 - **Code:** dieses Repository (`zFlx112/herznerfelix`)
-- **Hosting:** Netlify, kostenlos. Jede Änderung im Repository geht nach etwa einer Minute automatisch online.
+- **Hosting:** GitHub Pages, kostenlos. Jede Änderung im Repository wird automatisch gebaut (GitHub Actions, Reiter „Actions“) und ist nach etwa einer Minute online. Dafür muss das Repository öffentlich sein.
 
 ## Inhalte pflegen (ohne Code)
 
@@ -66,14 +66,15 @@ Bilder liegen in `inhalt/bilder/`. Die aktuellen Einträge sind noch Beispiele u
 
 ## Eigene Domain
 
-Die Seite läuft unter **https://herznerfelix.de** (gekauft bei Hetzner, Seite liegt weiter bei Netlify).
+Die Domain **herznerfelix.de** ist bei Hetzner gekauft, die Seite liegt auf GitHub Pages.
 DNS-Einträge bei Hetzner:
 
-- A `@` → `75.2.60.5`
-- CNAME `www` → `herznerfelix.netlify.app.` (Punkt am Ende ist wichtig)
+- A `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (vier einzelne Einträge)
+- CNAME `www` → `zflx112.github.io.` (Punkt am Ende ist wichtig)
 
 Die übrigen Einträge (MX, SRV, TXT) gehören zum Hetzner-Mail und bleiben unverändert.
-Das HTTPS-Zertifikat stellt Netlify automatisch aus und verlängert es selbst.
+In GitHub unter Settings → Pages ist `herznerfelix.de` als Custom domain eingetragen und „Enforce HTTPS“ aktiv.
+Das Zertifikat stellt GitHub automatisch aus und verlängert es selbst.
 
 ## Bei Google gefunden werden
 
@@ -98,6 +99,6 @@ Gebaut mit [Eleventy](https://www.11ty.dev/), einem einfachen Website-Baukasten.
 | `inhalt/style.css` | Gestaltung, mit hellem und dunklem Modus |
 | `eleventy.config.js` | Zeitleiste, Kategorien, automatische Einbettung von Links |
 | `.pages.yml` | Felder der Pflege-Oberfläche Pages CMS |
-| `netlify.toml` | Build-Einstellungen für Netlify |
+| `.github/workflows/website.yml` | baut und veröffentlicht die Seite auf GitHub Pages |
 
 Lokal starten: `npm install`, dann `npm start` (Vorschau unter http://localhost:8080). `npm run build` erzeugt die fertige Seite in `_site/`.
