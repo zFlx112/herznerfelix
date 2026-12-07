@@ -36,12 +36,14 @@ content:
       primary: titel
     fields:
       - { name: titel, label: Titel, type: string, required: true }
+      - { name: titelbild, label: Vorschaubild, type: image }
       - { name: vorbereitung, label: Vorbereitungszeit, type: string, description: "z. B. 15 Min." }
       - { name: zubereitung, label: Zubereitungszeit, type: string, description: "z. B. 55 Min." }
       - { name: arbeitszeit, label: Arbeitszeit, type: string, description: "z. B. 1 Std. 10 Min." }
       - { name: zutaten, label: Zutaten, type: string, list: true }
       - { name: servieren, label: "Zum Servieren (optional)", type: string, list: true }
       - { name: anleitung, label: "Anleitung (ein Schritt pro Feld)", type: text, list: true }
+      - { name: bilder, label: "Weitere Bilder", type: image, options: { multiple: true } }
 
   - name: seite
     label: Name und Menü
