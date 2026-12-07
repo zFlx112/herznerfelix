@@ -64,6 +64,14 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 16px 4rem; }
 .knopf { display: inline-block; padding: .6rem 1.2rem; border-radius: 999px; background: var(--akzent);
   color: var(--hintergrund); text-decoration: none; font-weight: 600; }
 
+/* Rezepte */
+.zeiten { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.5rem 0; padding: 1rem 0;
+  border-block: 1px solid var(--linie); }
+.zeiten dt { color: var(--leise); font-size: .875rem; }
+.zeiten dd { margin: 0; font-weight: 600; }
+.rezept h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; margin-top: 2rem; }
+.rezept h3 { font-size: 1rem; margin-bottom: 0; }
+.rezept ol li { margin-bottom: .6rem; }
 
 .kategorienliste { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .kategorienliste a { font-size: 1.1rem; }

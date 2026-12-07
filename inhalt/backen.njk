@@ -1,0 +1,8 @@
+---
+layout: basis.njk
+titel: Backen
+---
+<h1>Backen</h1>
+<div class="karten">
+  {% for e in collections.rezepte %}{% include "karte.njk" %}{% endfor %}
+</div>

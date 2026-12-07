@@ -1,0 +1,4 @@
+{
+  "layout": "rezept.njk",
+  "permalink": "/backen/{{ page.fileSlug }}/"
+}

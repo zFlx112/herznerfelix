@@ -1,0 +1,28 @@
+---
+layout: basis.njk
+---
+<article class="eintrag rezept">
+  <p class="meta"><a href="/backen/">Backen</a></p>
+  <h1>{{ titel }}</h1>
+  {% if titelbild %}<img class="titelbild" src="{{ titelbild }}" alt="">{% endif %}
+
+  <dl class="zeiten">
+    {% if vorbereitung %}<div><dt>Vorbereitungszeit</dt><dd>{{ vorbereitung }}</dd></div>{% endif %}
+    {% if zubereitung %}<div><dt>Zubereitungszeit</dt><dd>{{ zubereitung }}</dd></div>{% endif %}
+    {% if arbeitszeit %}<div><dt>Arbeitszeit</dt><dd>{{ arbeitszeit }}</dd></div>{% endif %}
+  </dl>
+
+  <h2>Zutaten</h2>
+  <ul>{% for z in zutaten %}<li>{{ z }}</li>{% endfor %}</ul>
+  {% if servieren.length %}
+    <h3>Zum Servieren (optional)</h3>
+    <ul>{% for z in servieren %}<li>{{ z }}</li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Anleitung</h2>
+  <ol>{% for schritt in anleitung %}<li>{{ schritt }}</li>{% endfor %}</ol>
+
+  {{ content | safe }}
+
+  {% if quelle %}<p class="meta">Quelle: <a href="{{ quelle }}">{{ quelle }}</a></p>{% endif %}
+</article>

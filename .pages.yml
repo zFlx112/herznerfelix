@@ -26,6 +26,27 @@ content:
         type: rich-text
         description: "Video oder Instagram-Beitrag einbetten: den Link allein in eine eigene Zeile setzen."
 
+  - name: rezepte
+    label: Rezepte (Backen)
+    type: collection
+    path: inhalt/rezepte
+    filename: "{primary}.md"
+    view:
+      fields: [titel]
+      primary: titel
+    fields:
+      - { name: titel, label: Titel, type: string, required: true }
+      - { name: kurz, label: "Kurzbeschreibung (für die Übersicht)", type: string }
+      - { name: titelbild, label: Bild, type: image }
+      - { name: vorbereitung, label: Vorbereitungszeit, type: string, description: "z. B. 15 Min." }
+      - { name: zubereitung, label: Zubereitungszeit, type: string, description: "z. B. 55 Min." }
+      - { name: arbeitszeit, label: Arbeitszeit, type: string, description: "z. B. 1 Std. 10 Min." }
+      - { name: zutaten, label: Zutaten, type: string, list: true }
+      - { name: servieren, label: "Zum Servieren (optional)", type: string, list: true }
+      - { name: anleitung, label: "Anleitung (ein Schritt pro Feld)", type: text, list: true }
+      - { name: quelle, label: "Quelle (Link)", type: string }
+      - { name: body, label: Notizen, type: rich-text }
+
   - name: seite
     label: Name und Menü
     type: file
