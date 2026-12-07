@@ -2,9 +2,7 @@
 layout: basis.njk
 ---
 <article class="eintrag rezept">
-  <p class="meta"><a href="/backen/">Backen</a></p>
   <h1>{{ titel }}</h1>
-  {% if titelbild %}<img class="titelbild" src="{{ titelbild }}" alt="">{% endif %}
 
   <dl class="zeiten">
     {% if vorbereitung %}<div><dt>Vorbereitungszeit</dt><dd>{{ vorbereitung }}</dd></div>{% endif %}
@@ -21,8 +19,4 @@ layout: basis.njk
 
   <h2>Anleitung</h2>
   <ol>{% for schritt in anleitung %}<li>{{ schritt }}</li>{% endfor %}</ol>
-
-  {{ content | safe }}
-
-  {% if quelle %}<p class="meta">Quelle: <a href="{{ quelle }}">{{ quelle }}</a></p>{% endif %}
 </article>

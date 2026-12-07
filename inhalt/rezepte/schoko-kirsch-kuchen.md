@@ -1,7 +1,5 @@
 ---
 titel: Schoko-Kirsch-Kuchen (vegan)
-kurz: Saftiger Schokokuchen mit Sauerkirschen, ganz ohne Ei und Butter.
-quelle: https://biancazapatka.com/de/schoko-kirsch-kuchen-vegan/
 vorbereitung: 15 Min.
 zubereitung: 55 Min.
 arbeitszeit: 1 Std. 10 Min.
