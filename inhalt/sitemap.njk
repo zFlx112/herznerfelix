@@ -6,7 +6,8 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ seite.adresse }}/</loc></url>
   <url><loc>{{ seite.adresse }}/kategorien/</loc></url>
-{%- for e in collections.eintraege %}
+  <url><loc>{{ seite.adresse }}/backen/</loc></url>
+{%- for e in collections.eintraege.concat(collections.rezepte) %}
   <url><loc>{{ seite.adresse }}{{ e.url }}</loc></url>
 {%- endfor %}
 {%- for j in collections.jahre %}

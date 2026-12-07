@@ -1,7 +1,7 @@
 <a class="karte" href="{{ e.url }}">
   {% if e.data.titelbild %}<img src="{{ e.data.titelbild }}" alt="" loading="lazy">{% endif %}
   <div>
-    <p class="meta"><time>{{ e.data.datum | datum }}</time>{% if e.data.ort %} · {{ e.data.ort }}{% endif %}</p>
+    {% if e.data.datum %}<p class="meta"><time>{{ e.data.datum | datum }}</time>{% if e.data.ort %} · {{ e.data.ort }}{% endif %}</p>{% endif %}
     <h3>{{ e.data.titel }}</h3>
     {% if e.data.kurz %}<p>{{ e.data.kurz }}</p>{% endif %}
   </div>

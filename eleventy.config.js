@@ -7,6 +7,10 @@ export default function (config) {
   // Alle Einträge, neueste zuerst.
   config.addCollection("eintraege", sortiert);
 
+  // Rezepte für "Backen", alphabetisch.
+  config.addCollection("rezepte", (api) => api.getFilteredByGlob("inhalt/rezepte/*.md")
+    .sort((a, b) => a.data.titel.localeCompare(b.data.titel, "de")));
+
   // Zeitleiste: Einträge nach Jahr gruppiert.
   config.addCollection("jahre", (api) => gruppiere(sortiert(api), (e) => [new Date(e.data.datum).getFullYear()])
     .sort((a, b) => b.name - a.name));
