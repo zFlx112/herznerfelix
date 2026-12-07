@@ -75,11 +75,10 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 16px 4rem; }
 .rezept h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; margin-top: 2rem; }
 .rezept h3 { font-size: 1rem; margin-bottom: 0; }
 .rezept ol { list-style: none; padding: 0; counter-reset: schritt; }
-.rezept ol li { counter-increment: schritt; position: relative; margin-bottom: .75rem; padding: .9rem 1rem .9rem 3.5rem;
-  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; }
-.rezept ol li::before { content: counter(schritt); position: absolute; left: 1rem; top: .9rem;
-  width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%;
-  background: var(--akzent); color: var(--hintergrund); font-size: .9rem; font-weight: 700; }
+.rezept ol li { counter-increment: schritt; position: relative; margin-bottom: 1rem; padding-left: 2.25rem; }
+.rezept ol li::before { content: counter(schritt); position: absolute; left: 0; top: .2rem;
+  width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--akzent) 60%, transparent); color: #fff; font-size: .75rem; font-weight: 700; }
 
 .kategorienliste { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .kategorienliste a { font-size: 1.1rem; }
