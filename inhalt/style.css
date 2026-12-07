@@ -65,13 +65,21 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 16px 4rem; }
   color: var(--hintergrund); text-decoration: none; font-weight: 600; }
 
 /* Rezepte */
-.zeiten { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1.5rem 0; padding: 1rem 0;
-  border-block: 1px solid var(--linie); }
-.zeiten dt { color: var(--leise); font-size: .875rem; }
-.zeiten dd { margin: 0; font-weight: 600; }
+.zeiten { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  margin: 2rem 0; padding: 1.25rem 0 1rem; border-block: 1px solid var(--linie); text-align: center; }
+.zeiten::before { content: "⏱"; position: absolute; top: -.75em; left: 50%; transform: translateX(-50%);
+  padding: 0 .6rem; background: var(--hintergrund); color: var(--akzent); }
+.zeiten dt { color: var(--leise); hyphens: auto; }
+@media (max-width: 600px) { .zeiten { gap: .5rem; } .zeiten dt { font-size: .8rem; } }
+.zeiten dd { margin: 0; font-weight: 600; font-size: 1.1rem; }
 .rezept h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 1.1rem; margin-top: 2rem; }
 .rezept h3 { font-size: 1rem; margin-bottom: 0; }
-.rezept ol li { margin-bottom: .6rem; }
+.rezept ol { list-style: none; padding: 0; counter-reset: schritt; }
+.rezept ol li { counter-increment: schritt; position: relative; margin-bottom: .75rem; padding: .9rem 1rem .9rem 3.5rem;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; }
+.rezept ol li::before { content: counter(schritt); position: absolute; left: 1rem; top: .9rem;
+  width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%;
+  background: var(--akzent); color: var(--hintergrund); font-size: .9rem; font-weight: 700; }
 
 .kategorienliste { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .kategorienliste a { font-size: 1.1rem; }
