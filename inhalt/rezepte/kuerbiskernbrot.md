@@ -13,6 +13,25 @@ zutaten:
   - 12 g Salz
   - 30 g Wasser zum Nachgießen, nur bei Bedarf
   - Ein paar Kürbiskerne zum Bestreuen
+zeitplan:
+  - zeit: 07:30 Uhr
+    schritt: Vorteig ansetzen
+  - zeit: 07:30 Uhr
+    schritt: Quellstück ansetzen
+  - zeit: 13:00 Uhr
+    schritt: Hauptteig ansetzen
+  - zeit: 13:30 Uhr
+    schritt: Dehnen und Falten
+  - zeit: 14:00 Uhr
+    schritt: Dehnen und Falten
+  - zeit: 14:30 Uhr
+    schritt: Sanftes Dehnen und Falten
+  - zeit: 17:00 Uhr
+    schritt: Formen und in die Kastenform legen
+  - zeit: 18:40 Uhr
+    schritt: Ofen einschalten
+  - zeit: 19:20 bis 20:10 Uhr
+    schritt: Bestreuen und backen
 anleitung:
   - "Morgens: Für den Vorteig die Hefe im Wasser auflösen und mit dem Mehl verrühren. Abgedeckt bei Raumtemperatur stehen lassen."
   - Gleichzeitig die gerösteten Kürbiskerne mit 350 g Wasser übergießen und abgedeckt quellen lassen.

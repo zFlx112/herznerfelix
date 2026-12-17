@@ -42,6 +42,13 @@ content:
       - { name: arbeitszeit, label: Arbeitszeit, type: string, description: "z. B. 1 Std. 10 Min." }
       - { name: zutaten, label: Zutaten, type: string, list: true }
       - { name: servieren, label: "Zum Servieren (optional)", type: string, list: true }
+      - name: zeitplan
+        label: "Zeitplan (optional)"
+        type: object
+        list: true
+        fields:
+          - { name: zeit, label: Uhrzeit, type: string, description: "z. B. 07:30 Uhr" }
+          - { name: schritt, label: Schritt, type: string }
       - { name: anleitung, label: "Anleitung (ein Schritt pro Feld)", type: text, list: true }
       - { name: bilder, label: "Weitere Bilder", type: image, options: { multiple: true } }
 

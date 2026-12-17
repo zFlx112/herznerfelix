@@ -18,6 +18,11 @@ layout: basis.njk
     <ul>{% for z in servieren %}<li>{{ z }}</li>{% endfor %}</ul>
   {% endif %}
 
+  {% if zeitplan.length %}
+    <h2>Zeitplan</h2>
+    <ul class="zeitplan">{% for z in zeitplan %}<li><strong>{{ z.zeit }}</strong>{{ z.schritt }}</li>{% endfor %}</ul>
+  {% endif %}
+
   <h2>Anleitung</h2>
   <ol>{% for schritt in anleitung %}<li>{{ schritt }}</li>{% endfor %}</ol>
 
