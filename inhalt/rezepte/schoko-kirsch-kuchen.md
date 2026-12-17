@@ -15,7 +15,6 @@ zutaten:
   - 1 TL Vanilleextrakt
   - 1 EL Apfelessig
   - 1 Glas Sauerkirschen (350 g Abtropfgewicht) oder frische Kirschen
-  - 1 EL Speisestärke oder Puddingpulver
   - 100 g Nussmischung (Walnüsse, Haselnässe, Cashews, Mandeln)
 servieren:
   - Kokosraspeln
@@ -25,9 +24,7 @@ anleitung:
   - >-
     Ofen auf 180 °C Ober-/Unterhitze vorheizen. Springform (22–24 cm) einfetten,
     Boden mit Backpapier auslegen.
-  - >-
-    Kirschen abtropfen lassen, Saft auffangen. Kirschen mit der Stärke
-    vermengen.
+  - Kirschen abtropfen lassen, Saft auffangen.
   - >-
     Mehl, Kakao und Backpulver in eine Schüssel sieben, Natron, Zucker und Salz
     untermischen.
