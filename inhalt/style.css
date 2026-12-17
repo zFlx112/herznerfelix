@@ -79,6 +79,13 @@ main { max-width: 960px; margin: 0 auto; padding: 1rem 16px 4rem; }
 .rezept ol li::before { content: counter(schritt); position: absolute; left: 0; top: .2rem;
   width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 50%;
   background: color-mix(in srgb, var(--akzent) 60%, transparent); color: #fff; font-size: .75rem; font-weight: 700; }
+.zeitplan { list-style: none; padding: 0; }
+.zeitplan li { position: relative; padding: 0 0 1rem 1.75rem; }
+.zeitplan li::before { content: ""; position: absolute; left: 0; top: .45rem; width: .75rem; height: .75rem;
+  border-radius: 50%; background: var(--akzent); }
+.zeitplan li:not(:last-child)::after { content: ""; position: absolute; left: calc(.375rem - 1px); top: 1.2rem; bottom: -.45rem;
+  width: 2px; background: var(--linie); }
+.zeitplan strong { display: block; color: var(--akzent); }
 .bilder { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; margin-top: 2rem; }
 .bilder img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 
