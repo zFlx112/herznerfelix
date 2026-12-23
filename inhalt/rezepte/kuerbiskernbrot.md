@@ -1,5 +1,6 @@
 ---
 titel: Einfaches Kürbiskernbrot
+titelbild: /bilder/kuerbiskernbrot.jpg
 vorbereitung: 55 Min.
 zubereitung: 50 Min.
 arbeitszeit: 12 Std. 40 Min.
